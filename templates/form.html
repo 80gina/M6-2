@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+{% if errors %}
+<ul class="errors">
+  {% for error in errors %}<li>{{ error }}</li>{% endfor %}
+</ul>
+{% endif %}
+<form method="post" action="{{ action }}">
+  <label for="name">룸 이름</label>
+  <input id="name" name="name" value="{{ form.name }}" placeholder="예: R-01 소모임룸">
+
+  <label for="capacity">수용 인원 (명)</label>
+  <input id="capacity" name="capacity" inputmode="numeric" value="{{ form.capacity }}">
+
+  <label for="hourly_price">시간당 요금 (원)</label>
+  <input id="hourly_price" name="hourly_price" inputmode="numeric" value="{{ form.hourly_price }}">
+
+  <label for="description">설명</label>
+  <textarea id="description" name="description" rows="3">{{ form.description }}</textarea>
+
+  <div class="actions">
+    <button type="submit">저장</button>
+    <a href="/rooms">취소</a>
+  </div>
+</form>
+{% endblock %}

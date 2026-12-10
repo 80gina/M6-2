@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ room.name }}{% endblock %}
+{% block content %}
+<h1>{{ room.name }}</h1>
+<dl>
+  <dt>번호</dt><dd>{{ room.id }}</dd>
+  <dt>룸 이름</dt><dd>{{ room.name }}</dd>
+  <dt>수용 인원</dt><dd>{{ room.capacity }}명</dd>
+  <dt>시간당 요금</dt><dd>{{ "{:,}".format(room.hourly_price) }}원</dd>
+  <dt>설명</dt><dd>{{ room.description or "설명 없음" }}</dd>
+</dl>
+<div class="actions">
+  <a class="button" href="/rooms/{{ room.id }}/edit">수정</a>
+  <form method="post" action="/rooms/{{ room.id }}/delete">
+    <button class="danger" type="submit">삭제</button>
+  </form>
+  <a href="/rooms">목록으로 돌아가기</a>
+</div>
+{% endblock %}

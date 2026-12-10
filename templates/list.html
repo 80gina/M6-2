@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}룸 목록{% endblock %}
+{% block content %}
+<h1>스터디룸 목록</h1>
+{% for room in rooms %}
+<div class="card">
+  <span><strong>{{ room.name }}</strong> · {{ room.capacity }}명 · 시간당 {{ "{:,}".format(room.hourly_price) }}원</span>
+  <a href="/rooms/{{ room.id }}">상세보기</a>
+</div>
+{% else %}
+<p>아직 등록된 스터디룸이 없습니다.</p>
+{% endfor %}
+<div class="actions"><a class="button" href="/rooms/new">새 룸 등록</a></div>
+{% endblock %}
